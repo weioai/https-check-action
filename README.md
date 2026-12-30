@@ -11,6 +11,8 @@ Fails your workflow before your visitors find out: checks each host's TLS certif
 
 Runs with bash, openssl and standard tools (timeout, date, sed, grep, cut, tr, head): no Docker image, no API key. The script connects only to the hosts you list, for their TLS handshakes; like any step, its results go to your job log, annotations and summary.
 
+The `v1` release still adds a link to a Weio page at the end of a failing report. That page is gone, so ignore the link. The checks in `v1` and in this repository are the same.
+
 ## Usage
 
 Nightly check of a few client sites:
@@ -52,8 +54,6 @@ Inputs: `urls` (required; spaces, commas or newlines; `https://` and paths are s
 | hostname mismatch | certificate issued for `example.com` only, or for the hosting provider's own name | re-issue covering both `example.com` and `www.example.com` (AutoSSL / `certbot -d example.com -d www.example.com`) |
 | self-signed / untrusted | a default or placeholder certificate is still installed | replace it with a Let's Encrypt or host-issued certificate |
 | no certificate | nothing listens on 443, or the domain points at the wrong server | check the DNS A/CNAME records, then enable SSL at the host |
-
-Checking many domains from code or an AI agent (cause codes, browser-warning yes/no, hosting provider, plus site facts): the Weio site-check API and MCP server, https://weio.ai/services/site-check-api.html?utm_source=github&utm_medium=repo&utm_campaign=https-check-action
 
 ## About
 
